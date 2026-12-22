@@ -1,0 +1,92 @@
+{
+  "benchmark": "synthetic_ct_huber_irls_vs_zero_ct",
+  "peak_rss_mb": 254.4,
+  "scenarios": [
+    {
+      "scenario": "Curved Wrap (8.6-vx sag) + Crack + 18-vx Decoy",
+      "zero_ct": {
+        "rmse_vx": 3.433,
+        "mae_vx": 2.823,
+        "p95_vx": 6.3844,
+        "max_vx": 8.2944,
+        "outliers_gt4vx": 2572,
+        "total_cells": 9216
+      },
+      "sheet_guard": {
+        "rmse_vx": 0.1575,
+        "mae_vx": 0.1098,
+        "p95_vx": 0.4109,
+        "max_vx": 0.546,
+        "outliers_gt4vx": 0,
+        "total_cells": 9216
+      },
+      "elapsed_s": 0.006,
+      "decoy_jumps": 0
+    },
+    {
+      "scenario": "Non-Developable Flake Hole (11-vx Dome + 18-vx Decoy)",
+      "zero_ct": {
+        "rmse_vx": 3.2762,
+        "mae_vx": 2.4684,
+        "p95_vx": 6.753,
+        "max_vx": 7.5093,
+        "outliers_gt4vx": 32,
+        "total_cells": 144
+      },
+      "sheet_guard": {
+        "rmse_vx": 0.1047,
+        "mae_vx": 0.0763,
+        "p95_vx": 0.2155,
+        "max_vx": 0.256,
+        "outliers_gt4vx": 0,
+        "total_cells": 144
+      },
+      "zero_ct_elapsed_s": 0.006,
+      "elapsed_s": 0.016,
+      "inverted_quads_after": 0
+    },
+    {
+      "scenario": "Wide 64-vx Curved Gap + Buckle + Crack + 18-vx Decoy",
+      "zero_ct": {
+        "rmse_vx": 3.7671,
+        "mae_vx": 3.1479,
+        "p95_vx": 6.0338,
+        "max_vx": 6.0338,
+        "outliers_gt4vx": 96,
+        "total_cells": 256
+      },
+      "sheet_guard": {
+        "rmse_vx": 0.1943,
+        "mae_vx": 0.1119,
+        "p95_vx": 0.519,
+        "max_vx": 0.5568,
+        "outliers_gt4vx": 0,
+        "total_cells": 256
+      },
+      "elapsed_s": 0.02,
+      "inverted_quads_after": 0
+    },
+    {
+      "scenario": "Periodic 8-Column Missing Stripes (#2923 Mode + 18-vx Decoy)",
+      "zero_ct": {
+        "rmse_vx": 0.4861,
+        "mae_vx": 0.4265,
+        "p95_vx": 0.8296,
+        "max_vx": 0.8296,
+        "outliers_gt4vx": 0,
+        "total_cells": 256
+      },
+      "sheet_guard": {
+        "rmse_vx": 0.1158,
+        "mae_vx": 0.0991,
+        "p95_vx": 0.2018,
+        "max_vx": 0.2273,
+        "outliers_gt4vx": 0,
+        "total_cells": 256
+      },
+      "elapsed_s": 0.018,
+      "inverted_quads_after": 0
+    }
+  ],
+  "plate_path": "assets/synthetic_vs_zero_ct_benchmark.png"
+}

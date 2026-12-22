@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sheet-guard"
+version = "0.1.0"
+description = "Pure-CPU CT-guided .tifxyz surface quarantine, Huber-IRLS crack/void retracing, crest-to-recto snapping, and winding resolution for Herculaneum scroll unwrapping"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "sheet-guard contributors" },
+]
+keywords = [
+    "vesuvius-challenge",
+    "virtual-unwrapping",
+    "tifxyz",
+    "ome-zarr",
+    "mesh-repair",
+    "herculaneum",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "tifffile>=2023.7.10",
+    "numcodecs>=0.12",
+    "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+sheet-guard = "sheet_guard.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["sheet_guard"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,2056 @@
+{
+  "vc_point_collections_json_version": "1",
+  "generator": "sheet-guard",
+  "coordinate_order": "xyz",
+  "total_collections": 64,
+  "collections": {
+    "d5626d63-c7ac-58ea-a319-a946c33af78f": {
+      "name": "same_w045_w046_000",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            2619.72,
+            2466.09,
+            2853.41
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            2619.42,
+            2466.35,
+            2853.38
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "7c2072b7-0b05-54c2-8da9-3d191eff0433": {
+      "name": "same_w045_w046_001",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            2995.08,
+            2182.14,
+            3021.34
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            2994.21,
+            2182.35,
+            3021.22
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "7d8dd133-4fa8-50e8-a109-48a61b301086": {
+      "name": "same_w045_w046_002",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4298.67,
+            3045.32,
+            2878.57
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4300.9,
+            3042.77,
+            2878.29
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "72150b03-505a-5561-9767-28f90daa0ac1": {
+      "name": "same_w045_w046_003",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            3636.6,
+            2201.89,
+            3142.38
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            3635.03,
+            2201.36,
+            3142.48
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "2d68f1bf-3c6e-5ea7-b75c-8657a3bfb62e": {
+      "name": "same_w045_w046_004",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4026.31,
+            3579.81,
+            3078.77
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4028.84,
+            3575.91,
+            3079.3
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "fc0eb92b-50e2-503b-90b5-9b3435c0d7f9": {
+      "name": "same_w045_w046_005",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4161.71,
+            2582.39,
+            3222.15
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4160.03,
+            2580.55,
+            3222.66
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "8bce1c03-56b1-5074-bbf7-e0dde04d814f": {
+      "name": "same_w045_w046_006",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            3023.13,
+            2257.07,
+            3484.65
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            3022.44,
+            2257.56,
+            3484.55
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "7fb74cfb-a1b3-5755-b4f5-fa70116ceed1": {
+      "name": "same_w045_w046_007",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4478.78,
+            3139.97,
+            3289.07
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4478.18,
+            3136.69,
+            3290.13
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "725e0670-4621-532b-aa98-4a0a086f00b0": {
+      "name": "same_w045_w046_008",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            3657.54,
+            2280.94,
+            3607.6
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            3655.97,
+            2280.52,
+            3607.79
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "9105f7d5-52a1-50df-91cb-9059aa1bca91": {
+      "name": "same_w045_w046_009",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4111.24,
+            3535.92,
+            3518.75
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4115.46,
+            3534.49,
+            3518.45
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "cafe2de6-5a3a-5f94-908d-a026ac0c9ee4": {
+      "name": "same_w045_w046_010",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4076.64,
+            2545.99,
+            3703.17
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4074.65,
+            2545.03,
+            3703.59
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "0b6c9087-1db0-5e80-9150-786d0e737f53": {
+      "name": "same_w045_w046_011",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            2744.18,
+            2435.27,
+            3948.72
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            2743.82,
+            2435.41,
+            3948.71
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "28f51f33-9539-5c39-88f2-5f234ef4c941": {
+      "name": "same_w045_w046_012",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4366.17,
+            2914.9,
+            3799.42
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4366.14,
+            2912.12,
+            3800.13
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "5b30627e-6ad8-501d-8a9b-d45e6740a661": {
+      "name": "same_w045_w046_013",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            3056.16,
+            2368.89,
+            4108.8
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            3055.42,
+            2369.02,
+            4108.81
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "18e69dd0-8ad8-5bb5-8784-005b6889b5f1": {
+      "name": "same_w045_w046_014",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4457.94,
+            3247.22,
+            3907.99
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4457.88,
+            3244.05,
+            3908.91
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "d5905a58-7936-5343-8295-d6114d2e17d2": {
+      "name": "same_w045_w046_015",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            3070.49,
+            2404.18,
+            4261.41
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            3069.82,
+            2404.5,
+            4261.36
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "1cf67e89-037e-59ec-9170-e07b11f5d6d0": {
+      "name": "same_w045_w046_016",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4455.67,
+            3269.26,
+            4064.34
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4455.78,
+            3266.18,
+            4065.29
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "8a844b57-cdb8-5593-98f3-1f2052ce8bed": {
+      "name": "same_w045_w046_017",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            2779.08,
+            2530.31,
+            4404.8
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            2778.76,
+            2530.41,
+            4404.77
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "09e1a291-d98e-59ea-816d-14b35aa68ee5": {
+      "name": "same_w045_w046_018",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4401.84,
+            2974.95,
+            4261.27
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4401.88,
+            2972.4,
+            4262.06
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "527376ff-f10c-5009-acf0-0372cc609918": {
+      "name": "same_w045_w046_019",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            3472.73,
+            4248.7,
+            4195.94
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            3477.06,
+            4248.9,
+            4196.58
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "0c70d47b-09e0-57be-9aae-ec45007c2c9a": {
+      "name": "same_w045_w046_020",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            3718.57,
+            2440.58,
+            4517.84
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            3717.17,
+            2440.15,
+            4518.04
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "c7b09a75-1a69-51ef-995c-732411b5b01d": {
+      "name": "same_w045_w046_021",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4265.28,
+            3907.62,
+            4299.74
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4266.48,
+            3904.53,
+            4300.73
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "cc3781e9-06fb-5645-91e1-3772b1480613": {
+      "name": "same_w045_w046_022",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            2778.76,
+            2494.9,
+            4710.45
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            2778.45,
+            2495.0,
+            4710.42
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "0da07d1b-f160-5153-96f8-02aa34a1ff69": {
+      "name": "same_w045_w046_023",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4440.29,
+            3017.24,
+            4561.92
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4439.75,
+            3014.85,
+            4562.72
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "80b7edee-1630-58d2-b46c-6dd590652832": {
+      "name": "same_w045_w046_024",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            3493.17,
+            4249.27,
+            4486.54
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            3496.82,
+            4249.59,
+            4487.0
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "f66532dd-7eb7-5469-94e9-5741e41eb0d4": {
+      "name": "same_w045_w046_025",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            3586.03,
+            2461.67,
+            4821.77
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            3584.74,
+            2461.66,
+            4821.85
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "dbee8213-485a-563c-ab49-9a51f62e1ad7": {
+      "name": "same_w045_w046_026",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4386.93,
+            3821.88,
+            4612.39
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4388.17,
+            3819.04,
+            4613.15
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "8aeeb043-1374-5bff-a1f6-fd9003722387": {
+      "name": "same_w045_w046_027",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            2649.58,
+            2578.16,
+            5019.69
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            2649.43,
+            2578.19,
+            5019.59
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "895f2c71-3852-5d89-a60b-81af35bff79d": {
+      "name": "same_w045_w046_028",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4354.88,
+            2932.89,
+            4895.45
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4353.8,
+            2930.9,
+            4895.99
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "ec964615-93ed-5aa8-a072-f9b4660da544": {
+      "name": "same_w045_w046_029",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            3681.44,
+            4318.88,
+            4774.43
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            3685.02,
+            4319.14,
+            4774.39
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "da7fa4e1-97e2-5b22-b1a0-fca9e966406a": {
+      "name": "same_w045_w046_030",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            3440.52,
+            2450.13,
+            5140.8
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            3439.42,
+            2449.99,
+            5140.8
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "a0fa3d7b-2ba6-5626-b8cb-bcf650098889": {
+      "name": "same_w045_w046_031",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4500.14,
+            3722.85,
+            4938.6
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4501.05,
+            3720.18,
+            4939.24
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "55dd5e2c-289e-5a29-a95e-d33343bd1f37": {
+      "name": "same_w045_w046_032",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            2679.04,
+            2643.58,
+            5326.62
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            2678.88,
+            2643.64,
+            5326.46
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "01458c8b-c209-5e5b-82b2-4db9bf37a949": {
+      "name": "same_w045_w046_033",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4377.68,
+            2976.75,
+            5207.95
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4376.8,
+            2974.7,
+            5208.47
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "1fb78e1a-55ff-53b9-b151-23342ccc5896": {
+      "name": "same_w045_w046_034",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            3695.03,
+            4387.9,
+            5076.7
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            3698.76,
+            4387.35,
+            5076.8
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "2338d965-7937-5360-9eab-7cd5d4bd994b": {
+      "name": "same_w045_w046_035",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4293.56,
+            2872.58,
+            5387.13
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4291.95,
+            2871.17,
+            5387.48
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "694965be-29df-5e27-b1ed-dfa2ed0c80aa": {
+      "name": "same_w045_w046_036",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            3862.85,
+            4387.72,
+            5230.86
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            3865.88,
+            4387.58,
+            5231.03
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "c9c74414-eed7-56db-add8-98957b458362": {
+      "name": "same_w045_w046_037",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            3989.19,
+            2752.81,
+            5544.12
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            3987.73,
+            2751.61,
+            5544.3
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "45a76693-52f0-58a5-8edd-e6c4b80f9d98": {
+      "name": "same_w045_w046_038",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4151.62,
+            4253.05,
+            5390.25
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4154.16,
+            4252.14,
+            5390.54
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "2c622bc4-6ae5-5f01-8af0-2b70b985c01f": {
+      "name": "same_w045_w046_039",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            3792.62,
+            2520.64,
+            5721.29
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            3791.29,
+            2519.73,
+            5721.35
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "ee2db655-48fb-54e3-a539-489bd3138c5a": {
+      "name": "same_w045_w046_040",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4391.88,
+            4062.67,
+            5553.92
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4393.65,
+            4060.68,
+            5554.19
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "2ccf98bd-dbdd-5693-9f2d-81710e9505cc": {
+      "name": "same_w045_w046_041",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            3479.31,
+            2526.07,
+            5879.36
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            3478.04,
+            2526.19,
+            5879.2
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "6ffff314-ea60-54ff-bff7-04b7cd99d60d": {
+      "name": "same_w045_w046_042",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4597.69,
+            3821.09,
+            5714.78
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4598.45,
+            3818.28,
+            5714.97
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "17d7688f-2ae9-5b3c-b25f-e22cb998aff0": {
+      "name": "same_w045_w046_043",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            3165.48,
+            2575.67,
+            6029.67
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            3164.52,
+            2575.62,
+            6029.5
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "a981c5de-d50f-5b23-9d84-7faa3afd246d": {
+      "name": "same_w045_w046_044",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4618.22,
+            3519.76,
+            5899.82
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4616.79,
+            3517.37,
+            5900.09
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "4bec4261-7bb4-5c69-a645-400f46c2d86a": {
+      "name": "same_w045_w046_045",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            2853.31,
+            2625.93,
+            6148.04
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            2852.78,
+            2626.24,
+            6147.73
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "8797b24a-4548-598e-b42e-898c7d89c9c3": {
+      "name": "same_w045_w046_046",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4446.37,
+            3267.65,
+            6086.49
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4445.02,
+            3265.3,
+            6086.53
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "095a85d6-f8cb-521b-aeeb-fc4f580d95eb": {
+      "name": "same_w045_w046_047",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            3574.06,
+            4519.23,
+            6025.81
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            3577.31,
+            4518.36,
+            6026.14
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "3a7421ea-c6ae-5801-8104-7b93038cd32c": {
+      "name": "same_w045_w046_048",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4303.62,
+            3011.42,
+            6239.5
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4301.29,
+            3010.54,
+            6239.48
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "5b94f956-0271-58d9-9cf0-1794401b1516": {
+      "name": "same_w045_w046_049",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            3885.96,
+            4449.07,
+            6182.29
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            3889.07,
+            4446.61,
+            6182.34
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "d1c8b057-4822-5b8d-8d2b-d91f9145ad6d": {
+      "name": "same_w045_w046_050",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            3840.71,
+            2898.48,
+            6399.91
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            3838.83,
+            2897.55,
+            6399.95
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "3a2cdc0b-83e9-5a45-bc58-cb0c7d02cf4a": {
+      "name": "same_w045_w046_051",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4310.98,
+            4229.06,
+            6345.72
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4314.19,
+            4226.64,
+            6345.77
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "b2541167-850f-5fe0-8443-fc851f754663": {
+      "name": "same_w045_w046_052",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            3828.25,
+            2946.2,
+            6545.48
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            3826.09,
+            2945.82,
+            6545.43
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "ecd61451-3ef8-506d-be34-f1c78646cf63": {
+      "name": "same_w045_w046_053",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4312.89,
+            4241.42,
+            6506.39
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4316.21,
+            4238.64,
+            6506.48
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "120bbfef-02d2-5eb4-8f61-09b985fed224": {
+      "name": "same_w045_w046_054",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4158.4,
+            2950.79,
+            6676.93
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4155.71,
+            2950.38,
+            6676.91
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "9e9f03e4-e136-58bb-89d6-6230f5ef18df": {
+      "name": "same_w045_w046_055",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            2814.66,
+            2493.62,
+            6878.51
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            2813.62,
+            2493.67,
+            6878.21
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "abacc612-61cf-5d77-8314-73594928e646": {
+      "name": "same_w045_w046_056",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4492.73,
+            3240.86,
+            6838.36
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4491.47,
+            3237.67,
+            6838.21
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "56d02467-2c5b-5bec-a80d-2455b75561d1": {
+      "name": "same_w045_w046_057",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            3600.73,
+            2664.95,
+            6927.33
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            3598.69,
+            2665.13,
+            6927.63
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "0719dc99-e34d-5d42-a645-a92ad1712f6a": {
+      "name": "same_w045_w046_058",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4493.98,
+            4005.63,
+            7003.03
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4496.6,
+            4001.63,
+            7003.21
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "42fe7929-e0a6-5b52-85f8-a6e7b2b1958d": {
+      "name": "same_w045_w046_059",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4351.18,
+            3129.54,
+            7139.2
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4348.6,
+            3127.31,
+            7138.74
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "e73b9dc7-33f7-5d42-aaea-5c8ad25bf0d7": {
+      "name": "same_w045_w046_060",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            3629.55,
+            2494.59,
+            7182.75
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            3627.61,
+            2493.56,
+            7182.59
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "72c4d29e-f150-57a7-82bf-f7ae1cc88813": {
+      "name": "same_w045_w046_061",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            2924.54,
+            2584.01,
+            7459.99
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            2923.3,
+            2584.54,
+            7460.0
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "37e8334c-e72a-5201-b475-6ed2756e7725": {
+      "name": "same_w045_w046_062",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4420.6,
+            3234.44,
+            7450.04
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4418.23,
+            3231.4,
+            7449.26
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    },
+    "9081cc01-ce04-5409-9dd8-3bd97bd89bbe": {
+      "name": "same_w045_w046_063",
+      "metadata": {
+        "winding_is_absolute": false,
+        "source": "sheet-guard",
+        "pair_kind": "duplicate",
+        "patches": [
+          "w045",
+          "w046"
+        ]
+      },
+      "points": {
+        "0": {
+          "p": [
+            4032.65,
+            2721.54,
+            7492.59
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w045"
+        },
+        "1": {
+          "p": [
+            4030.67,
+            2719.44,
+            7491.98
+          ],
+          "wind_a": 0.0,
+          "patch_id": "w046"
+        }
+      }
+    }
+  }
+}
