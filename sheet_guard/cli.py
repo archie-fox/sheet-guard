@@ -33,6 +33,12 @@ from sheet_guard.render_qc import (
     render_xy_cross_section,
 )
 from sheet_guard.retrace_ct import retrace_masked_surface
+from sheet_guard.switch_detect import (
+    SparseZSlabVolume,
+    SwitchDetectConfig,
+    detect_sheet_switches_ct,
+    detect_sheet_switches_geometry,
+)
 from sheet_guard.windings import export_relative_windings_json, resolve_winding_pair
 
 
@@ -312,6 +318,35 @@ def _cmd_render_qc(args: argparse.Namespace) -> dict[str, Any]:
     return {"command": "render-qc", "output_png": str(out)}
 
 
+def _cmd_detect_switches(args: argparse.Namespace) -> dict[str, Any]:
+    surf = TifXYZSurface.from_dir(args.mesh)
+    cfg = SwitchDetectConfig(
+        geom_threshold=float(args.geom_threshold),
+        ct_threshold=float(args.ct_threshold),
+        pure_ct_only=bool(args.pure_ct_only),
+    )
+    if args.zarr:
+        if args.zarr.startswith(("http://", "https://")):
+            vol: SparseZSlabVolume | ChunkedVolume = SparseZSlabVolume(
+                zarr_url=args.zarr, level=args.level, coord_scale=args.coord_scale
+            )
+        else:
+            vol = _open_volume(args.zarr, level=args.level, max_cache_mb=args.max_cache_mb)
+        rep = detect_sheet_switches_ct(surf, vol, config=cfg, coord_scale=args.coord_scale)
+    else:
+        rep = detect_sheet_switches_geometry(surf, config=cfg)
+
+    receipt: dict[str, Any] = {
+        "command": "detect-switches",
+        "version": __version__,
+        "input_mesh": str(args.mesh),
+        **rep.to_dict(),
+    }
+    if args.receipt_json:
+        Path(args.receipt_json).write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    return receipt
+
+
 def _cmd_demo(args: argparse.Namespace) -> dict[str, Any]:
     """Run an offline pure-CPU demo: curved papyrus + crack + 18-vx decoy wrap + recto snap."""
     out_root = Path(args.out)
@@ -467,6 +502,29 @@ def build_parser() -> argparse.ArgumentParser:
     pq.add_argument("--z-slice", type=float, default=None)
     pq.add_argument("--title", default=None)
 
+    # detect-switches
+    pds = sub.add_parser(
+        "detect-switches",
+        help="Detect abrupt and gradual sheet switches via pure geometry or CT Lamellar Sonogram Flow.",
+    )
+    pds.add_argument("--mesh", required=True, help="Input .tifxyz directory")
+    pds.add_argument("--zarr", default=None, help="Optional HTTPS OME-Zarr URL or local .npy volume")
+    pds.add_argument(
+        "--level", type=int, default=3, help="OME-Zarr pyramid level (default 3 = 19.2um on Paris4)"
+    )
+    pds.add_argument(
+        "--coord-scale", type=float, default=0.5, help="Surface-to-volume coordinate scale factor"
+    )
+    pds.add_argument("--max-cache-mb", type=float, default=256.0)
+    pds.add_argument("--geom-threshold", type=float, default=SwitchDetectConfig.geom_threshold)
+    pds.add_argument("--ct-threshold", type=float, default=SwitchDetectConfig.ct_threshold)
+    pds.add_argument(
+        "--pure-ct-only",
+        action="store_true",
+        help="Disable geometry fallback in CT mode (ultra-low FA <= 0.30/100mm)",
+    )
+    pds.add_argument("--receipt-json", default=None)
+
     # demo
     pd = sub.add_parser("demo", help="Run a fast offline CPU demo (curved sheet + crack + 18-vx decoy wrap).")
     pd.add_argument(
@@ -484,6 +542,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "snap": _cmd_snap,
         "audit-windings": _cmd_audit_windings,
         "render-qc": _cmd_render_qc,
+        "detect-switches": _cmd_detect_switches,
         "demo": _cmd_demo,
     }
     receipt = dispatch[args.subcommand](args)

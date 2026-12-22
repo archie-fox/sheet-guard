@@ -63,7 +63,25 @@ Zero-CT geometric continuation (biharmonic / Koiter developable inpainting) cann
 - `sheet_guard/recto_snap.py` - Sub-voxel crest-to-recto open-air auto-snapper testing both `+n` and `-n` normal orientations (`<= 6 vx` shift onto the sharpest rising air-to-papyrus wall) with normal smoothing to prevent mesh folds.
 - `sheet_guard/windings.py` - Adjacent-winding sheet-switch resolver (`resolve_winding_pair`), CT-verified interleaf sheet extractor (`extract_interleaf_sheet`), and VC3D/`fit_spiral.py` `relative_windings.json` + `same_windings.json` exporter.
 - `sheet_guard/render_qc.py` - Publication-grade Before/After flattened fiber-visible CT + exact XY cross-section plate renderer.
-- `sheet_guard/cli.py` - `sheet-guard` CLI (`repair`, `snap`, `audit-windings`, `render-qc`, `demo`) emitting JSON receipts.
+- `sheet_guard/switch_detect.py` - Zero-ML gradual & abrupt sheet-switch detector combining 3-parallel-strip CT lamellar sonogram flow (raw Level-3 CT) with multi-scale bipolar curvature dipoles, minor principal curvature (`|k_2|`), and ruling-axis ramp tracking.
+- `sheet_guard/cli.py` - `sheet-guard` CLI (`repair`, `snap`, `audit-windings`, `detect-switches`, `render-qc`, `demo`) emitting JSON receipts.
+
+---
+
+## SwitchBench-natural v1 Results (237 Real PHercParis4 Patches, 213 Switches, Zero ML)
+
+Evaluated with `switchbench_kit 1.0.0` (`colinrobinson-labs/scroll-audits`, 89 abrupt + 122 gradual real switches, 16,414 mm of clean runs). Parameters for `v0.2.0` were frozen on the `v0` subset (`75` patches) before evaluating blind on all `162` held-out `new` patches:
+
+| Detector | ML Required? | Protocol | Recall (213) | Abrupt (89) | Gradual (122) | FA / 100 mm | Blind `new` (156) | `new` Gradual (93) | `new` FA / 100 mm |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| **`sheet-guard v0.2.0` (CT Sonogram + Geom)** | **No (raw L3 CT)** | **Frozen on `v0`** | **30.5% (65/213)** | **48.3% (43)** | **18.0% (22)** | **0.384** | **26.9% (42)** | **16.1% (15)** | 0.517 |
+| **`sheet-guard v0.2.0` (Pure-CT Sonogram)** | **No (raw L3 CT)** | **Frozen on `v0`** | **27.7% (59/213)** | **44.9% (40)** | **15.6% (19)** | **0.299** | **24.4% (38)** | **12.9% (12)** | **0.352** |
+| **`sheet-guard v0.2.0` (Pure-Geometry, zero CT)** | **No (geom only)** | **Frozen on `v0`** | **22.1% (47/213)** | **40.4% (36)** | **9.0% (11)** | **0.487** | **19.2% (30)** | **9.7% (9)** | 0.646 |
+| `tifxyz-doctor` (any cue) | No (geom only) | Default | 11.7% (25/213) | 25.8% (23) | 1.6% (2) | 0.433 | 12.8% (20) | ~2% | 0.493 |
+| `sheetfit` (v0.1-frozen) | Yes (`m7` pred) | Frozen on `v0` | 25.4% (54/213) | 34.8% (31) | 18.0% (22) | 0.420 | 21.2% (33) | 15.1% (14) | 0.493 |
+| `OneSheet v0.11.0` | Yes (Lasagna) | Tuned (not blind) | 35.7% (76/213) | 66.3% (59) | 13.9% (17) | 0.353 | 32.1% (50) | 11.8% (11) | 0.376 |
+
+Pre-computed SwitchBench alarm files are attached to the `v0.2.0` GitHub Release.
 
 ---
 
@@ -108,12 +126,17 @@ sheet-guard audit-windings \
   --umbilicus-xy 3310,3310 \
   --out-json ./relative_windings.json \
   --same-windings-json ./same_windings.json
+# Detect gradual & abrupt sheet switches on a .tifxyz patch (pure geometry or CT-backed)
+sheet-guard detect-switches \
+  --mesh ./patch.tifxyz \
+  --zarr https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHercParis4/volumes/20230205180739-7.910um-53keV-masked.zarr/ \
+  --out-json ./alarms.json
 ```
 
 ### Reproduce Benchmarks & Tests
 
 ```bash
-# Unit & E2E tests (24 pure-CPU tests, ~1s)
+# Unit & E2E tests (27 pure-CPU tests, ~1s)
 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 pytest
 
 # Synthetic benchmark vs zero-CT hole filling (~0.5s)

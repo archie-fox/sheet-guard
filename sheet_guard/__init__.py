@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 from sheet_guard.io_tifxyz import (
     GP2027_SAFE_LOWER_Z_LIMITS,
@@ -38,6 +38,16 @@ from sheet_guard.retrace_ct import (
     retrace_masked_surface,
     track_curved_sheet_patch,
 )
+from sheet_guard.switch_detect import (
+    SparseZSlabVolume,
+    SwitchAlarm,
+    SwitchDetectConfig,
+    SwitchDetectReport,
+    compute_3strip_sonogram_flow,
+    compute_geometry_switch_maps,
+    detect_sheet_switches_ct,
+    detect_sheet_switches_geometry,
+)
 from sheet_guard.windings import (
     InterleafReport,
     WindingResolutionReport,
@@ -69,6 +79,14 @@ __all__ = [
     "inpaint_zero_ct_biharmonic",
     "retrace_masked_surface",
     "track_curved_sheet_patch",
+    "SparseZSlabVolume",
+    "SwitchAlarm",
+    "SwitchDetectConfig",
+    "SwitchDetectReport",
+    "compute_3strip_sonogram_flow",
+    "compute_geometry_switch_maps",
+    "detect_sheet_switches_ct",
+    "detect_sheet_switches_geometry",
     "SnapReport",
     "snap_crest_to_recto",
     "InterleafReport",
