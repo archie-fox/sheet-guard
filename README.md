@@ -105,7 +105,7 @@ uv pip install "git+https://github.com/archie-fox/sheet-guard.git@v0.2.1"
 sheet-guard demo --out ./demo_out
 ```
 
-Generates a curved sheet with a dark crack and an 18-vx decoy wrap, repairs a 18-vx sheet-switch corruption down to `< 0.5 vx` RMSE (`0` inverted quads), snaps onto the recto wall, and renders `demo_out/demo_before_after.png`.
+Generates a curved sheet with a dark crack and an 18-vx decoy wrap, repairs an 18-vx sheet-switch corruption down to `< 0.5 vx` RMSE (`0` inverted quads), snaps onto the recto wall, and renders `demo_out/demo_before_after.png`.
 
 ### CLI Examples
 
