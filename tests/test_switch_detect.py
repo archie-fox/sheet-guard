@@ -127,5 +127,5 @@ def test_gradual_axial_ramp_switch_caught_by_geometry_and_ct(tmp_path: Path) -> 
     code = cli_main(["detect-switches", "--mesh", str(mesh_dir), "--receipt-json", str(rc_path)])
     assert code == 0
     receipt = json.loads(rc_path.read_text(encoding="utf-8"))
-    assert receipt["version"] == "0.2.0"
+    assert receipt["version"] == "0.2.1"
     assert receipt["num_alarms"] >= 1

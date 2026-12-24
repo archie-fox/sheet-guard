@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 from sheet_guard.io_tifxyz import (
     GP2027_SAFE_LOWER_Z_LIMITS,
@@ -23,6 +23,7 @@ from sheet_guard.quarantine import (
     detect_multi_mesh_overlaps,
     detect_off_sheet_voids,
     extract_largest_jump_free_cc,
+    prune_exterior_phantoms,
     prune_folded_quads,
 )
 from sheet_guard.recto_snap import SnapReport, snap_crest_to_recto
@@ -74,6 +75,7 @@ __all__ = [
     "detect_multi_mesh_overlaps",
     "detect_off_sheet_voids",
     "extract_largest_jump_free_cc",
+    "prune_exterior_phantoms",
     "prune_folded_quads",
     "RetraceReport",
     "inpaint_zero_ct_biharmonic",

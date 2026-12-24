@@ -25,6 +25,7 @@ from sheet_guard.quarantine import (
     detect_multi_mesh_overlaps,
     detect_off_sheet_voids,
     extract_largest_jump_free_cc,
+    prune_exterior_phantoms,
 )
 from sheet_guard.recto_snap import snap_crest_to_recto
 from sheet_guard.render_qc import (
@@ -70,6 +71,10 @@ def _cmd_repair(args: argparse.Namespace) -> dict[str, Any]:
     vol = _open_volume(args.zarr, level=args.level, max_cache_mb=args.max_cache_mb)
     umb = _parse_umbilicus(args.umbilicus_xy)
     before_metrics = compute_quad_metrics(surf, voxel_size_um=args.voxel_um)
+
+    exterior_prune_rep = None
+    if getattr(args, "prune_exterior_phantoms", False):
+        surf, exterior_prune_rep = prune_exterior_phantoms(surf, vol)
 
     # 1. Detect jump seams + optional CT void excursions + existing invalid holes.
     jmp_rep = detect_jump_and_collapse(surf, jump_thresh_vx=args.jump_thresh_vx)
@@ -144,6 +149,7 @@ def _cmd_repair(args: argparse.Namespace) -> dict[str, Any]:
             if void_rep is not None
             else None
         ),
+        "exterior_phantom_report": exterior_prune_rep,
         "retrace_report": asdict(rt_rep) if rt_rep is not None else None,
         "snap_report": asdict(snap_rep) if snap_rep is not None else None,
         "qc_plate": qc_path,
@@ -445,6 +451,11 @@ def build_parser() -> argparse.ArgumentParser:
     pr.add_argument("--jump-thresh-vx", type=float, default=None)
     pr.add_argument("--fill-holes", action="store_true", help="Also bridge invalid (-1) holes/stripes")
     pr.add_argument("--quarantine-voids", action="store_true", help="Detect and retrace off-sheet CT voids")
+    pr.add_argument(
+        "--prune-exterior-phantoms",
+        action="store_true",
+        help="Prune masked-out CT==0 phantom wings touching the surface boundary before repair",
+    )
     pr.add_argument("--ct-void-thresh", type=float, default=None)
     pr.add_argument("--largest-cc-only", action="store_true", help="Only extract largest jump-free CC")
     pr.add_argument("--search-half-vx", type=int, default=16)
@@ -523,7 +534,13 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Disable geometry fallback in CT mode (ultra-low FA <= 0.30/100mm)",
     )
-    pds.add_argument("--receipt-json", default=None)
+    pds.add_argument(
+        "--receipt-json",
+        "--out-json",
+        dest="receipt_json",
+        default=None,
+        help="Optional JSON alarm receipt output path",
+    )
 
     # demo
     pd = sub.add_parser("demo", help="Run a fast offline CPU demo (curved sheet + crack + 18-vx decoy wrap).")

@@ -217,6 +217,59 @@ def prune_folded_quads(
     return out, {"pruned_vertices": pruned_total, "remaining_inverted_quads": int(qm["inverted_quad_pairs"])}
 
 
+def prune_exterior_phantoms(
+    surface: TifXYZSurface,
+    volume: ChunkedVolume,
+    *,
+    ct_zero_thresh: float = 0.5,
+) -> tuple[TifXYZSurface, dict[str, int]]:
+    """Prune masked-out exterior phantom wings (`CT <= ct_zero_thresh`) touching the surface boundary.
+
+    Preserves interior dark cracks and voids that are enclosed by real papyrus tissue (`CT > ct_zero_thresh`).
+    """
+    out = surface.copy()
+    v = out.valid
+    if not np.any(v):
+        return out, {"pruned_exterior_vertices": 0, "remaining_valid_vertices": 0}
+
+    rr, cc = np.nonzero(v)
+    ct_vals = volume.sample_points_trilinear(out.z[rr, cc], out.y[rr, cc], out.x[rr, cc])
+    zero_mask = np.zeros(out.shape, dtype=bool)
+    zero_mask[rr, cc] = ct_vals <= float(ct_zero_thresh)
+
+    if not np.any(zero_mask):
+        return out, {"pruned_exterior_vertices": 0, "remaining_valid_vertices": int(v.sum())}
+
+    # Boundary seeds: zero-CT vertices on the grid perimeter OR 4-adjacent to invalid (-1) cells.
+    border_seed = np.zeros(out.shape, dtype=bool)
+    border_seed[0, :] = True
+    border_seed[-1, :] = True
+    border_seed[:, 0] = True
+    border_seed[:, -1] = True
+    inv_dil = ndimage.binary_dilation(~v, structure=ndimage.generate_binary_structure(2, 1))
+    seed = zero_mask & (border_seed | inv_dil)
+
+    exterior_zero = np.zeros(out.shape, dtype=bool)
+    if np.any(seed):
+        lbl, ncc = ndimage.label(zero_mask)
+        if ncc > 0:
+            touch_labels = np.unique(lbl[seed])
+            touch_labels = touch_labels[touch_labels > 0]
+            if touch_labels.size > 0:
+                exterior_zero = np.isin(lbl, touch_labels)
+
+    n_pruned = int(exterior_zero.sum())
+    if n_pruned > 0:
+        out.valid[exterior_zero] = False
+        out.x[exterior_zero] = -1.0
+        out.y[exterior_zero] = -1.0
+        out.z[exterior_zero] = -1.0
+    return out, {
+        "pruned_exterior_vertices": n_pruned,
+        "remaining_valid_vertices": int(out.valid.sum()),
+    }
+
+
 def detect_off_sheet_voids(
     surface: TifXYZSurface,
     volume: ChunkedVolume,

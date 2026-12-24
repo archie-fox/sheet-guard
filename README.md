@@ -1,12 +1,35 @@
 # `sheet-guard`
 
-**Pure-CPU, MIT-licensed CT-guided `.tifxyz` surface repair, sheet-switch quarantine, Huber-IRLS crack/void retracing, crest-to-recto snapping, and spiral-fit winding constraint export for Herculaneum scrolls.**
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![CI](https://github.com/archie-fox/sheet-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/archie-fox/sheet-guard/actions/workflows/ci.yml)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/archie-fox/sheet-guard/blob/main/notebooks/sheet_guard_quickstart.ipynb)
+[![SwitchBench Leaderboard](https://img.shields.io/badge/SwitchBench-Leaderboard-blue.svg)](https://colinrobinson-labs.github.io/scroll-audits/leaderboard/)
+
+**Pure-CPU, MIT-licensed CT-guided `.tifxyz` surface repair, sheet-switch detection & quarantine, Huber-IRLS crack/void retracing, exterior phantom pruning, crest-to-recto snapping, and spiral-fit winding constraint export for Herculaneum scrolls.**
 
 - Zero PyTorch, zero GPU, zero ML weights, zero AWS credentials - runs on NumPy + SciPy + tifffile + numcodecs + Pillow (`< 300 MB` peak RSS).
 - Outputs VC3D-compatible repaired `.tifxyz` surfaces (`0` inverted quad pairs) and `fit_spiral.py`-compatible `relative_windings.json`.
 - Directly addresses live `ScrollPrize/villa` unwrapping pain points: `#3076` (`PHerc0139` / `PHerc1447 w058` sheet switches, void drifts, and `w046-w047` interleaf), `#3060` (coincident duplicate windings), `#2923` (`PHercParis4` 8-column invalid stripes), and zero-CT non-developable hole failures (`#3090`).
 
 ![sheet-guard Hero 4-Scroll Before/After Plate](assets/hero_multiscroll_before_after.png)
+
+---
+
+## SwitchBench-natural v1 Results (237 Real PHercParis4 Patches, 213 Switches, Zero ML)
+
+Evaluated with `switchbench_kit 1.0.0` ([live SwitchBench leaderboard](https://colinrobinson-labs.github.io/scroll-audits/leaderboard/), 89 abrupt + 122 gradual real switches, 16,414 mm of clean runs). Parameters were frozen on the `v0` subset (`75` patches) before evaluating blind on all `162` held-out `new` patches:
+
+| Detector | ML Required? | Protocol | Recall (213) | Abrupt (89) | Gradual (122) | FA / 100 mm | Blind `new` (156) | `new` Gradual (93) | `new` FA / 100 mm |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| **`sheet-guard` (CT Sonogram + Geom)** | **No (raw L3 CT)** | **Frozen on `v0`** | **30.5% (65/213)** | **48.3% (43)** | **18.0% (22)** | 0.384 | **26.9% (42)** | **16.1% (15)** | 0.517 |
+| **`sheet-guard` (Pure-CT Sonogram)** | **No (raw L3 CT)** | **Frozen on `v0`** | 27.7% (59/213) | 44.9% (40) | 15.6% (19) | **0.299** | 24.4% (38) | 12.9% (12) | **0.352** |
+| **`sheet-guard` (Pure-Geometry, zero CT)** | **No (geom only)** | **Frozen on `v0`** | 22.1% (47/213) | 40.4% (36) | 9.0% (11) | 0.487 | 19.2% (30) | 9.7% (9) | 0.646 |
+| `tifxyz-doctor` (any cue) | No (geom only) | Default | 11.7% (25/213) | 25.8% (23) | 1.6% (2) | 0.433 | 12.8% (20) | ~2% | 0.493 |
+| `OneSheet v0.11.0` | Yes (Lasagna) | Tuned (not blind) | 35.7% (76/213) | 66.3% (59) | 13.9% (17) | 0.353 | 32.1% (50) | 11.8% (11) | 0.376 |
+| `sheetfit` (v0.1-frozen, external comparator*) | Yes (`m7` pred) | Frozen on `v0` | 25.4% (54/213) | 34.8% (31) | 18.0% (22) | 0.420 | 21.2% (33) | 15.1% (14) | 0.493 |
+
+- **Deduplicated alarm efficiency:** `sheet-guard` emits only `219` (Pure-CT) / `273` (CT+Geom) deduplicated alarms across all `237` patches, compared to `1,615` for `OneSheet` (`5.9x-7.4x` fewer) and `3,414` for `sheetfit` (`12.5x-15.6x` fewer).
+- *External comparator note:* `sheetfit (v0.1-frozen)` (`mstege/sheetfit@v0.1-frozen`) was evaluated locally under the identical `switchbench_kit 1.0.0` harness and is not listed in the live `leaderboard.json`. Pre-computed SwitchBench alarm files are attached to the `v0.2.0` GitHub Release.
 
 ---
 
@@ -58,7 +81,7 @@ Zero-CT geometric continuation (biharmonic / Koiter developable inpainting) cann
 ## Architecture
 
 - `sheet_guard/io_tifxyz.py` - VC3D `.tifxyz` reader/writer/verifier (`x/y/z.tif`, optional `nx/ny/nz.tif`, `mask.tif`, `meta.json`), keep-alive public S3 OME-Zarr v2 sparse streamer (`<= 512 MB` LRU cache, exact Z-slice HTTP range reads, `0` missed chunk corners), remote uncompressed `.tifxyz` window range reader, and GP2027 lower-2/3 Z firewall.
-- `sheet_guard/quarantine.py` - Scale-aware `2 * step_vox` jump and `0.25 * step_vox` edge-collapse detector, largest jump-free connected-component isolator, iterative fold-back/inverted-quad pruner, CT off-sheet air-void detector, and multi-mesh duplicate (`#3060`) / sheet-switch (`#3076`) classifier.
+- `sheet_guard/quarantine.py` - Scale-aware `2 * step_vox` jump and `0.25 * step_vox` edge-collapse detector, largest jump-free connected-component isolator, iterative fold-back/inverted-quad pruner, exterior `CT == 0` phantom-wing pruner (`prune_exterior_phantoms`), CT off-sheet air-void detector, and multi-mesh duplicate (`#3060`) / sheet-switch (`#3076`) classifier.
 - `sheet_guard/retrace_ct.py` - CT-guided expanding-ring Huber-IRLS curved-sheet retracer (`track_curved_sheet_patch` and in-place `.tifxyz` `retrace_masked_surface`) + exact sparse thin-plate/biharmonic zero-CT baseline (`inpaint_zero_ct_biharmonic`).
 - `sheet_guard/recto_snap.py` - Sub-voxel crest-to-recto open-air auto-snapper testing both `+n` and `-n` normal orientations (`<= 6 vx` shift onto the sharpest rising air-to-papyrus wall) with normal smoothing to prevent mesh folds.
 - `sheet_guard/windings.py` - Adjacent-winding sheet-switch resolver (`resolve_winding_pair`), CT-verified interleaf sheet extractor (`extract_interleaf_sheet`), and VC3D/`fit_spiral.py` `relative_windings.json` + `same_windings.json` exporter.
@@ -68,30 +91,12 @@ Zero-CT geometric continuation (biharmonic / Koiter developable inpainting) cann
 
 ---
 
-## SwitchBench-natural v1 Results (237 Real PHercParis4 Patches, 213 Switches, Zero ML)
-
-Evaluated with `switchbench_kit 1.0.0` (`colinrobinson-labs/scroll-audits`, 89 abrupt + 122 gradual real switches, 16,414 mm of clean runs). Parameters for `v0.2.0` were frozen on the `v0` subset (`75` patches) before evaluating blind on all `162` held-out `new` patches:
-
-| Detector | ML Required? | Protocol | Recall (213) | Abrupt (89) | Gradual (122) | FA / 100 mm | Blind `new` (156) | `new` Gradual (93) | `new` FA / 100 mm |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|
-| **`sheet-guard v0.2.0` (CT Sonogram + Geom)** | **No (raw L3 CT)** | **Frozen on `v0`** | **30.5% (65/213)** | **48.3% (43)** | **18.0% (22)** | **0.384** | **26.9% (42)** | **16.1% (15)** | 0.517 |
-| **`sheet-guard v0.2.0` (Pure-CT Sonogram)** | **No (raw L3 CT)** | **Frozen on `v0`** | **27.7% (59/213)** | **44.9% (40)** | **15.6% (19)** | **0.299** | **24.4% (38)** | **12.9% (12)** | **0.352** |
-| **`sheet-guard v0.2.0` (Pure-Geometry, zero CT)** | **No (geom only)** | **Frozen on `v0`** | **22.1% (47/213)** | **40.4% (36)** | **9.0% (11)** | **0.487** | **19.2% (30)** | **9.7% (9)** | 0.646 |
-| `tifxyz-doctor` (any cue) | No (geom only) | Default | 11.7% (25/213) | 25.8% (23) | 1.6% (2) | 0.433 | 12.8% (20) | ~2% | 0.493 |
-| `sheetfit` (v0.1-frozen) | Yes (`m7` pred) | Frozen on `v0` | 25.4% (54/213) | 34.8% (31) | 18.0% (22) | 0.420 | 21.2% (33) | 15.1% (14) | 0.493 |
-| `OneSheet v0.11.0` | Yes (Lasagna) | Tuned (not blind) | 35.7% (76/213) | 66.3% (59) | 13.9% (17) | 0.353 | 32.1% (50) | 11.8% (11) | 0.376 |
-
-Pre-computed SwitchBench alarm files are attached to the `v0.2.0` GitHub Release.
-
----
-
 ## Quickstart
 
 ### Install (Pure CPU, `uv` or `pip`)
 
 ```bash
-uv venv && source .venv/bin/activate
-uv pip install -e ".[dev]"
+uv pip install "git+https://github.com/archie-fox/sheet-guard.git@v0.2.1"
 ```
 
 ### 1-Second Offline Demo
@@ -105,13 +110,13 @@ Generates a curved sheet with a dark crack and an 18-vx decoy wrap, repairs a 18
 ### CLI Examples
 
 ```bash
-# Quarantine jump seams + dark air voids, retrace along CT, snap to recto, and render QC plate
+# Quarantine jump seams + exterior CT==0 phantoms + dark air voids, retrace along CT, snap to recto, and render QC plate
 sheet-guard repair \
   --mesh ./w058.tifxyz \
   --zarr https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1447/volumes/20250521151220-8.640um-1.2m-116keV-masked.zarr/ \
   --out ./w058_repaired.tifxyz \
   --scroll-id PHerc1447 \
-  --quarantine-voids --fill-holes --snap-recto \
+  --prune-exterior-phantoms --quarantine-voids --fill-holes --snap-recto \
   --render-qc ./w058_qc.png
 
 # Snap a crest-riding mesh (e.g. HerculeX hxm7) onto the rising air->papyrus recto wall
@@ -126,17 +131,19 @@ sheet-guard audit-windings \
   --umbilicus-xy 3310,3310 \
   --out-json ./relative_windings.json \
   --same-windings-json ./same_windings.json
-# Detect gradual & abrupt sheet switches on a .tifxyz patch (pure geometry or CT-backed)
+
+# Detect gradual & abrupt sheet switches on a .tifxyz patch (pure geometry or CT-backed at Level-3 = 19.2 um)
 sheet-guard detect-switches \
   --mesh ./patch.tifxyz \
-  --zarr https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHercParis4/volumes/20230205180739-7.910um-53keV-masked.zarr/ \
-  --out-json ./alarms.json
+  --zarr https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/ \
+  --level 3 \
+  --receipt-json ./alarms.json
 ```
 
 ### Reproduce Benchmarks & Tests
 
 ```bash
-# Unit & E2E tests (27 pure-CPU tests, ~1s)
+# Unit & E2E tests (pure CPU, ~1s)
 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 pytest
 
 # Synthetic benchmark vs zero-CT hole filling (~0.5s)
@@ -146,7 +153,7 @@ OMP_NUM_THREADS=2 python benchmarks/run_synthetic_benchmark.py
 OMP_NUM_THREADS=2 python benchmarks/run_real_scroll_proofs.py
 ```
 
-See also [notebooks/sheet_guard_quickstart.ipynb](notebooks/sheet_guard_quickstart.ipynb) for a 1-click free-CPU Colab walkthrough.
+See [notebooks/sheet_guard_quickstart.ipynb](notebooks/sheet_guard_quickstart.ipynb) for a 1-click free-CPU Colab walkthrough and [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 ## License
 

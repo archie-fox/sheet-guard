@@ -69,13 +69,31 @@ def test_cli_repair_snap_audit_and_render_qc_e2e(tmp_path: Path) -> None:
                 "--out",
                 str(m1_rep),
                 "--fill-holes",
+                "--prune-exterior-phantoms",
                 "--receipt-json",
                 str(rec_rep),
             ]
         )
         == 0
     )
-    assert json.loads(rec_rep.read_text(encoding="utf-8"))["after_metrics"]["vc3d_valid"] is True
+    rep_data = json.loads(rec_rep.read_text(encoding="utf-8"))
+    assert rep_data["after_metrics"]["vc3d_valid"] is True
+    assert rep_data["exterior_phantom_report"] is not None
+
+    sw_json = tmp_path / "switches.json"
+    assert (
+        cli_main(
+            [
+                "detect-switches",
+                "--mesh",
+                str(m1_rep),
+                "--out-json",
+                str(sw_json),
+            ]
+        )
+        == 0
+    )
+    assert "num_alarms" in json.loads(sw_json.read_text(encoding="utf-8"))
 
     m1_snap = tmp_path / "w01_snap.tifxyz"
     assert cli_main(["snap", "--mesh", str(m1_rep), "--zarr", str(vol_path), "--out", str(m1_snap)]) == 0
@@ -120,8 +138,9 @@ def test_cli_repair_snap_audit_and_render_qc_e2e(tmp_path: Path) -> None:
 
 
 def test_cleanroom_zero_torch_zero_cloud_and_zero_embargo_audit() -> None:
-    """AST + token audit verifying pure-CPU MIT cleanroom compliance across the entire package."""
-    pkg_root = Path(__file__).resolve().parents[1] / "sheet_guard"
+    """AST + token audit verifying pure-CPU MIT cleanroom compliance across the entire repository."""
+    repo_root = Path(__file__).resolve().parents[1]
+    pkg_root = repo_root / "sheet_guard"
     py_files = sorted(pkg_root.rglob("*.py"))
     assert len(py_files) >= 7
 
@@ -141,6 +160,15 @@ def test_cleanroom_zero_torch_zero_cloud_and_zero_embargo_audit() -> None:
         "pure_" + "st35",
         "dino" + "vol",
         "pherc" + "0257",
+        "sg-" + "vmc",
+        "umb" + "frame",
+        "cal" + "logit",
+        "atlas" + "toponet",
+        "cc-by-" + "nc",
+        "co-authored-" + "by:",
+        "<" + "org>",
+        "/" + "Users/",
+        "/" + "home/",
     )
 
     for p in py_files:
@@ -157,4 +185,16 @@ def test_cleanroom_zero_torch_zero_cloud_and_zero_embargo_audit() -> None:
                 assert not any(b in mod for b in blocked_imports), f"Blocked import {mod} in {p}"
         low = src.lower()
         for tok in blocked_tokens:
-            assert tok not in low, f"Blocked token found in {p.name}"
+            assert tok not in low, f"Blocked token {tok!r} found in {p.name}"
+
+    doc_files = [
+        repo_root / "README.md",
+        repo_root / "CHANGELOG.md",
+        repo_root / "pyproject.toml",
+        *sorted((repo_root / "notebooks").glob("*.ipynb")),
+    ]
+    for p in doc_files:
+        assert p.is_file(), f"Expected release file missing: {p}"
+        low = p.read_text(encoding="utf-8").lower()
+        for tok in blocked_tokens:
+            assert tok not in low, f"Blocked token {tok!r} found in {p.name}"

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sheet-guard"
-version = "0.2.0"
+version = "0.2.1"
 description = "Pure-CPU CT-guided .tifxyz surface quarantine, Huber-IRLS crack/void retracing, crest-to-recto snapping, and winding resolution for Herculaneum scroll unwrapping"
 readme = "README.md"
 license = { file = "LICENSE" }

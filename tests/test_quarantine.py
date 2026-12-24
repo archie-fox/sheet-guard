@@ -10,6 +10,7 @@ from sheet_guard.quarantine import (
     detect_multi_mesh_overlaps,
     detect_off_sheet_voids,
     extract_largest_jump_free_cc,
+    prune_exterior_phantoms,
     prune_folded_quads,
 )
 
@@ -107,3 +108,30 @@ def test_scale_aware_jump_thresholds_hxm7_vs_hx5() -> None:
     r16 = detect_jump_and_collapse(s16)
     assert r8.jump_thresh_vx == 16.0 and r8.min_step_vx == 2.0 and r8.raw_jump_frac == 0.0
     assert r16.jump_thresh_vx == 32.0 and r16.min_step_vx == 4.0 and r16.raw_jump_frac == 0.0
+
+
+def test_prune_exterior_phantoms_strips_boundary_zero_wings_and_preserves_interior_cracks() -> None:
+    vol_u8 = np.full((120, 120, 120), 120, dtype=np.uint8)
+    # Masked-out exterior air outside x < 26 (touches left boundary of surface)
+    vol_u8[:, :, :26] = 0
+    # Enclosed interior dark crack strictly inside papyrus (x in [54, 62], z in [42, 54])
+    vol_u8[42:54, :, 54:62] = 0
+    vol = ChunkedVolume(dense_vol=vol_u8)
+
+    surf = _plane_surface(gh=20, gw=20, y_const=50.0, step=4.0)
+    pruned, stats = prune_exterior_phantoms(surf, vol, ct_zero_thresh=0.5)
+
+    assert stats["pruned_exterior_vertices"] > 0
+    # Exterior left wing (cols 0..3 -> x = 10..22 < 26) must be pruned
+    assert not bool(pruned.valid[:, :4].any())
+    # Interior crack cells (row 9..10, col 11..12 -> z=46..50, x=54..58) must be preserved
+    assert bool(pruned.valid[9:11, 11:13].all())
+
+
+def test_prune_exterior_phantoms_noop_when_all_papyrus() -> None:
+    vol = ChunkedVolume(dense_vol=np.full((120, 120, 120), 130, dtype=np.uint8))
+    surf = _plane_surface(gh=12, gw=12, y_const=50.0, step=4.0)
+    pruned, stats = prune_exterior_phantoms(surf, vol)
+    assert stats["pruned_exterior_vertices"] == 0
+    assert stats["remaining_valid_vertices"] == int(surf.valid.sum())
+    assert bool(np.array_equal(pruned.valid, surf.valid))
