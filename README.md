@@ -17,19 +17,20 @@
 
 ## SwitchBench-natural v1 Results (237 Real PHercParis4 Patches, 213 Switches, Zero ML)
 
-Evaluated with `switchbench_kit 1.0.0` ([live SwitchBench leaderboard](https://colinrobinson-labs.github.io/scroll-audits/leaderboard/), 89 abrupt + 122 gradual real switches, 16,414 mm of clean runs). Parameters were frozen on the `v0` subset (`75` patches) before evaluating blind on all `162` held-out `new` patches:
+Evaluated with `switchbench_kit 1.0.0` ([live SwitchBench leaderboard](https://colinrobinson-labs.github.io/scroll-audits/leaderboard/), 89 abrupt + 122 gradual real switches, 16,414 mm of clean runs). Parameters were frozen on the `v0` subset (`75` patches) before evaluating blind on all `162` held-out `new` patches (`237` patches / `213` counted events total; `156` counted events and `93` gradual events in `new`). On the live `leaderboard.json` (`2026-12-22`), `sheet-guard@9990d5c` (`v0.2.0`; `v0.2.1` left `switch_detect.py` unchanged) is tagged `mode: "tuned"` (author-declared freeze on `v0` within the scored corpus):
 
-| Detector | ML Required? | Protocol | Recall (213) | Abrupt (89) | Gradual (122) | FA / 100 mm | Blind `new` (156) | `new` Gradual (93) | `new` FA / 100 mm |
+| Detector | ML Required? | Protocol | Recall (213) | Abrupt (89) | Gradual (122) | FA / 100 mm | Blind `new` (156 events) | `new` Gradual (93) | `new` FA / 100 mm |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
-| **`sheet-guard` (CT Sonogram + Geom)** | **No (raw L3 CT)** | **Frozen on `v0`** | **30.5% (65/213)** | **48.3% (43)** | **18.0% (22)** | 0.384 | **26.9% (42)** | **16.1% (15)** | 0.517 |
-| **`sheet-guard` (Pure-CT Sonogram)** | **No (raw L3 CT)** | **Frozen on `v0`** | 27.7% (59/213) | 44.9% (40) | 15.6% (19) | **0.299** | 24.4% (38) | 12.9% (12) | **0.352** |
-| **`sheet-guard` (Pure-Geometry, zero CT)** | **No (geom only)** | **Frozen on `v0`** | 22.1% (47/213) | 40.4% (36) | 9.0% (11) | 0.487 | 19.2% (30) | 9.7% (9) | 0.646 |
+| **`sheet-guard` (CT Sonogram + Geom)** | **No (raw L3 CT)** | **Frozen on `v0` (`tuned`†)** | **30.5% (65/213)** | **48.3% (43)** | **18.0% (22)** | 0.384 | **26.9% (42)** | **16.1% (15)** | 0.517 |
+| **`sheet-guard` (Pure-CT Sonogram)** | **No (raw L3 CT)** | **Frozen on `v0` (`tuned`†)** | 27.7% (59/213) | 44.9% (40) | 15.6% (19) | **0.299** | 24.4% (38) | 12.9% (12) | **0.352** |
+| **`sheet-guard` (Pure-Geometry, zero CT)** | **No (geom only)** | **Frozen on `v0` (`tuned`†)** | 22.1% (47/213) | 40.4% (36) | 9.0% (11) | 0.487 | 19.2% (30) | 9.7% (9) | 0.646 |
 | `tifxyz-doctor` (any cue) | No (geom only) | Default | 11.7% (25/213) | 25.8% (23) | 1.6% (2) | 0.433 | 12.8% (20) | ~2% | 0.493 |
 | `OneSheet v0.11.0` | Yes (Lasagna) | Tuned (not blind) | 35.7% (76/213) | 66.3% (59) | 13.9% (17) | 0.353 | 32.1% (50) | 11.8% (11) | 0.376 |
 | `sheetfit` (v0.1-frozen, external comparator*) | Yes (`m7` pred) | Frozen on `v0` | 25.4% (54/213) | 34.8% (31) | 18.0% (22) | 0.420 | 21.2% (33) | 15.1% (14) | 0.493 |
 
-- **Deduplicated alarm efficiency:** `sheet-guard` emits only `219` (Pure-CT) / `273` (CT+Geom) deduplicated alarms across all `237` patches, compared to `1,615` for `OneSheet` (`5.9x-7.4x` fewer) and `3,414` for `sheetfit` (`12.5x-15.6x` fewer).
-- *External comparator note:* `sheetfit (v0.1-frozen)` (`mstege/sheetfit@v0.1-frozen`) was evaluated locally under the identical `switchbench_kit 1.0.0` harness and is not listed in the live `leaderboard.json`. Pre-computed SwitchBench alarm files are attached to the `v0.2.0` GitHub Release.
+- **Leaderboard FA & alarm-efficiency notes:** Pure-CT `0.299 FA/100 mm` is the **lowest FA/100 mm among detectors with `> 1` hit** on `SwitchBench-natural v1` (`windcheck`/`seamcheck`/`windaudit` score `0-1/213`). `sheet-guard` emits only `219` (Pure-CT) / `273` (CT+Geom) deduplicated alarms across all `237` patches, compared to `1,615` for `OneSheet` (`5.9x-7.4x` fewer) and `3,414` for `sheetfit` (`12.5x-15.6x` fewer).
+- *†Leaderboard protocol & split note:* `leaderboard.json` publishes the full `237`-patch / `213`-event scores with `mode: "tuned"` (`"thresholds set on v0 patches"`). Blind `new`-subset breakdowns (`156` events / `93` gradual) and deduplicated alarm counts (`219` / `273`) are reported from this repo and the `v0.2.0` GitHub Release assets, not broken out separately in `leaderboard.json`.
+- *External comparator note:* `sheetfit (v0.1-frozen)` (`mstege/sheetfit@v0.1-frozen`) was evaluated locally under the identical `switchbench_kit 1.0.0` harness and is not listed in the live `leaderboard.json`.
 
 ---
 
@@ -157,4 +158,4 @@ See [notebooks/sheet_guard_quickstart.ipynb](notebooks/sheet_guard_quickstart.ip
 
 ## License
 
-MIT - see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE). `sheet-guard` is pure-MIT code with zero ML models, zero bundled weights, and zero training data. External SwitchBench comparators remain under their respective upstream licenses.
